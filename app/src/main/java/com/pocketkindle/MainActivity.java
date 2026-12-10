@@ -34,14 +34,14 @@ public class MainActivity extends Activity {
   super.onCreate(state);
   helper=new BookDb(this);
   LinearLayout root=new LinearLayout(this);root.setOrientation(1);root.setPadding(12,12,12,8);
-  root.setBackgroundColor(Color.rgb(244,242,236));
-  TextView heading=new TextView(this);heading.setText("POCKET KINDLE");heading.setTextSize(23);heading.setTextColor(Color.rgb(55,48,39));heading.setTypeface(null,Typeface.BOLD);heading.setPadding(5,8,5,2);root.addView(heading);
-  TextView subtitle=new TextView(this);subtitle.setText("Sua biblioteca");subtitle.setTextSize(14);subtitle.setTextColor(Color.rgb(125,112,94));subtitle.setPadding(6,0,6,8);root.addView(subtitle);
+  root.setBackgroundColor(Color.rgb(246,247,251));
+  TextView heading=new TextView(this);heading.setText("Pocket Kindle");heading.setTextSize(25);heading.setTextColor(Color.rgb(31,41,55));heading.setTypeface(null,Typeface.BOLD);heading.setPadding(5,10,5,3);root.addView(heading);
+  TextView subtitle=new TextView(this);subtitle.setText("Sua biblioteca pessoal");subtitle.setTextSize(13);subtitle.setTextColor(Color.rgb(107,114,128));subtitle.setPadding(6,0,6,12);root.addView(subtitle);
   LinearLayout actions=new LinearLayout(this);actions.setOrientation(0);
-  Button scan=new Button(this);scan.setText("Procurar EPUBs");actions.addView(scan,new LinearLayout.LayoutParams(0,-2,1));
-  countLabel=new TextView(this);countLabel.setGravity(Gravity.CENTER_VERTICAL);countLabel.setTextColor(Color.rgb(90,80,67));countLabel.setPadding(8,0,4,0);actions.addView(countLabel);
+  Button scan=new Button(this);scan.setText("＋  Adicionar livros");scan.setTextColor(Color.WHITE);scan.setTextSize(14);scan.setBackgroundDrawable(pill(Color.rgb(55,103,190),12));actions.addView(scan,new LinearLayout.LayoutParams(0,46,1));
+  countLabel=new TextView(this);countLabel.setGravity(Gravity.CENTER_VERTICAL);countLabel.setTextColor(Color.rgb(107,114,128));countLabel.setTextSize(12);countLabel.setPadding(10,0,4,0);actions.addView(countLabel);
   root.addView(actions);
-  ListView list=new ListView(this);list.setDivider(null);list.setCacheColorHint(Color.TRANSPARENT);list.setPadding(0,6,0,0);
+  ListView list=new ListView(this);list.setDivider(null);list.setCacheColorHint(Color.TRANSPARENT);list.setSelector(android.R.color.transparent);list.setPadding(0,10,0,0);
   adapter=new BookAdapter();list.setAdapter(adapter);root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
   setContentView(root);
   scan.setOnClickListener(new View.OnClickListener(){public void onClick(View v){scanBooks();loadBooks();}});
@@ -104,13 +104,13 @@ public class MainActivity extends Activity {
   public View getView(int pos,View convert,ViewGroup parent){
    LinearLayout row;
    if(convert instanceof LinearLayout)row=(LinearLayout)convert;else{
-    row=new LinearLayout(MainActivity.this);row.setOrientation(0);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(9,8,9,8);
-    ImageView cover=new ImageView(MainActivity.this);cover.setTag("cover");LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(62,86);cp.rightMargin=12;row.addView(cover,cp);
+    row=new LinearLayout(MainActivity.this);row.setOrientation(0);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(10,10,10,10);row.setBackgroundDrawable(pill(Color.WHITE,12));
+    ImageView cover=new ImageView(MainActivity.this);cover.setTag("cover");LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(58,82);cp.rightMargin=13;row.addView(cover,cp);
     LinearLayout info=new LinearLayout(MainActivity.this);info.setOrientation(1);info.setGravity(Gravity.CENTER_VERTICAL);
-    TextView title=new TextView(MainActivity.this);title.setTag("title");title.setTextSize(17);title.setTypeface(null,Typeface.BOLD);title.setTextColor(Color.rgb(53,46,38));info.addView(title);
-    TextView author=new TextView(MainActivity.this);author.setTag("author");author.setTextSize(13);author.setTextColor(Color.rgb(125,112,94));info.addView(author);
+    TextView title=new TextView(MainActivity.this);title.setTag("title");title.setTextSize(15);title.setTypeface(null,Typeface.BOLD);title.setTextColor(Color.rgb(31,41,55));info.addView(title);
+    TextView author=new TextView(MainActivity.this);author.setTag("author");author.setTextSize(12);author.setTextColor(Color.rgb(107,114,128));info.addView(author);
     row.addView(info,new LinearLayout.LayoutParams(0,-2,1));
-    View line=new View(MainActivity.this);line.setBackgroundColor(Color.rgb(224,218,207));row.addView(line,new LinearLayout.LayoutParams(1,65));
+    View line=new View(MainActivity.this);line.setBackgroundColor(Color.rgb(243,244,246));row.addView(line,new LinearLayout.LayoutParams(1,60));
    }
    BookItem b=books.get(pos);ImageView image=(ImageView)row.findViewWithTag("cover");TextView title=(TextView)row.findViewWithTag("title");TextView author=(TextView)row.findViewWithTag("author");
    title.setText(b.title);author.setText(b.author==null?"Autor desconhecido":b.author);
@@ -126,9 +126,9 @@ public class MainActivity extends Activity {
    return row;
   }
  }
- private Bitmap makePlaceholder(String title,int pos){
+ private GradientDrawable pill(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(radius);return d;}\n private Bitmap makePlaceholder(String title,int pos){
   android.graphics.Bitmap bmp=Bitmap.createBitmap(124,172,Bitmap.Config.RGB_565);android.graphics.Canvas c=new android.graphics.Canvas(bmp);
-  c.drawColor(Color.rgb(116+(pos*17)%55,91+(pos*13)%45,65+(pos*11)%35));
+  c.drawColor(Color.rgb(74+(pos*17)%55,112+(pos*13)%45,181+(pos*11)%35));
   android.graphics.Paint paint=new android.graphics.Paint(3);paint.setColor(Color.WHITE);paint.setTextAlign(android.graphics.Paint.Align.CENTER);paint.setTextSize(42);c.drawText(title.length()>0?title.substring(0,1).toUpperCase():"L",62,100,paint);return bmp;
  }
  @Override protected void onDestroy(){if(helper!=null)helper.close();super.onDestroy();}
