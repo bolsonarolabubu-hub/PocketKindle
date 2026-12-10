@@ -31,10 +31,10 @@ public class EpubReader extends Activity {
   prefs=getSharedPreferences("reading",0);
   fontSize=prefs.getInt("fontSize",19);
   sepia=prefs.getBoolean("sepia",false);
-  root=new LinearLayout(this);root.setOrientation(1);root.setPadding(5,5,5,5);
-  TextView head=new TextView(this);head.setText(title==null?"Livro":title);head.setTextSize(18);head.setPadding(4,4,4,8);root.addView(head);
+  root=new LinearLayout(this);root.setOrientation(1);root.setPadding(10,8,10,8);root.setBackgroundColor(0xfff6f7fb);
+  TextView head=new TextView(this);head.setText(title==null?"Livro":title);head.setTextSize(17);head.setTextColor(0xff1f2937);head.setTypeface(null,android.graphics.Typeface.BOLD);head.setPadding(5,7,5,10);root.addView(head);
   scroll=new ScrollView(this);
-  body=new TextView(this);body.setTextSize(fontSize);body.setLineSpacing(3,1f);body.setPadding(7,12,7,12);scroll.addView(body);
+  body=new TextView(this);body.setTextSize(fontSize);body.setTextColor(0xff273244);body.setTypeface(android.graphics.Typeface.create("sans-serif",android.graphics.Typeface.NORMAL));body.setLineSpacing(6,1.08f);body.setPadding(12,14,12,14);scroll.addView(body);
   root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
   scroll.setOnTouchListener(new View.OnTouchListener(){
    public boolean onTouch(View v,MotionEvent event){
@@ -52,10 +52,10 @@ public class EpubReader extends Activity {
   });
 
   LinearLayout tools=new LinearLayout(this);tools.setOrientation(LinearLayout.HORIZONTAL);
-  Button smaller=new Button(this);smaller.setText("A-");
-  Button larger=new Button(this);larger.setText("A+");
-  Button tone=new Button(this);tone.setText(sepia?"Claro":"Sépia");
-  Button screen=new Button(this);screen.setText("Tela cheia");
+  Button smaller=new Button(this);smaller.setText("A−");styleButton(smaller);
+  Button larger=new Button(this);larger.setText("A+");styleButton(larger);
+  Button tone=new Button(this);tone.setText(sepia?"Claro":"Creme");styleButton(tone);
+  Button screen=new Button(this);screen.setText("Tela cheia");styleButton(screen);
   tools.addView(smaller,new LinearLayout.LayoutParams(0,-2,1));
   tools.addView(larger,new LinearLayout.LayoutParams(0,-2,1));
   tools.addView(tone,new LinearLayout.LayoutParams(0,-2,1));
@@ -63,9 +63,9 @@ public class EpubReader extends Activity {
   root.addView(tools);
 
   LinearLayout bar=new LinearLayout(this);
-  back=new Button(this);back.setText("Anterior");
-  next=new Button(this);next.setText("Próxima");
-  label=new TextView(this);label.setGravity(17);
+  back=new Button(this);back.setText("Voltar");styleButton(back);
+  next=new Button(this);next.setText("Avançar");styleButton(next);
+  label=new TextView(this);label.setGravity(17);label.setTextColor(0xff6b7280);label.setTextSize(12);
   bar.addView(back,new LinearLayout.LayoutParams(0,-2,1));
   bar.addView(label,new LinearLayout.LayoutParams(0,-2,1));
   bar.addView(next,new LinearLayout.LayoutParams(0,-2,1));
@@ -90,7 +90,7 @@ public class EpubReader extends Activity {
    finish();
   }
  }
- private void saveSettings(){
+ private void styleButton(Button b){b.setTextColor(0xff374151);b.setTextSize(12);android.graphics.drawable.GradientDrawable d=new android.graphics.drawable.GradientDrawable();d.setColor(0xffe9edf5);d.setCornerRadius(12);b.setBackgroundDrawable(d);}\n private void saveSettings(){
   prefs.edit().putInt("fontSize",fontSize).putBoolean("sepia",sepia).commit();
  }
  private void applyAppearance(){
