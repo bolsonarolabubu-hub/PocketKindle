@@ -1,5 +1,6 @@
 name: Build Pocket Kindle APK
 
+# Rebuild includes BookDb schema version 2 with coverPath.
 on:
   workflow_dispatch:
   push:
