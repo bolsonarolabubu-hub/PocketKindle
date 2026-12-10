@@ -28,3 +28,5 @@ jobs:
         with:
           name: PocketKindle-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+
+# Rebuild after adding swipe page navigation
