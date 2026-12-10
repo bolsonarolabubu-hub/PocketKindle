@@ -3,6 +3,7 @@ import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.view.MotionEvent;
 import android.view.WindowManager;
 import android.widget.*;
 import org.xmlpull.v1.XmlPullParser;
@@ -21,6 +22,7 @@ public class EpubReader extends Activity {
  private LinearLayout root;
  private ScrollView scroll;
  private SharedPreferences prefs;
+ private float touchStartX,touchStartY;
 
  @Override public void onCreate(Bundle b){
   super.onCreate(b);
@@ -34,6 +36,20 @@ public class EpubReader extends Activity {
   scroll=new ScrollView(this);
   body=new TextView(this);body.setTextSize(fontSize);body.setLineSpacing(3,1f);body.setPadding(7,12,7,12);scroll.addView(body);
   root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+  scroll.setOnTouchListener(new View.OnTouchListener(){
+   public boolean onTouch(View v,MotionEvent event){
+    if(event.getAction()==MotionEvent.ACTION_DOWN){touchStartX=event.getX();touchStartY=event.getY();}
+    else if(event.getAction()==MotionEvent.ACTION_UP){
+     float dx=event.getX()-touchStartX,dy=event.getY()-touchStartY;
+     if(Math.abs(dx)>90&&Math.abs(dx)>Math.abs(dy)*1.3f){
+      if(dx<0&&page+1<count){page++;showPage();}
+      else if(dx>0&&page>0){page--;showPage();}
+      return true;
+     }
+    }
+    return false;
+   }
+  });
 
   LinearLayout tools=new LinearLayout(this);tools.setOrientation(LinearLayout.HORIZONTAL);
   Button smaller=new Button(this);smaller.setText("A-");
